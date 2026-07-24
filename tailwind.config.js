@@ -38,8 +38,8 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Fraunces"', 'serif'],
-        body: ['"Plus Jakarta Sans"', 'sans-serif'],
+        display: ['"Exo 2"', 'sans-serif'],
+        body: ['"Montserrat"', 'sans-serif'],
       },
       backgroundImage: {
         'sunset-gradient': 'linear-gradient(120deg, #FF6B4A 0%, #F2B84B 50%, #0EA5A4 100%)',
