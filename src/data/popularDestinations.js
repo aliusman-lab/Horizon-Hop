@@ -1,5 +1,5 @@
-// Curated list shown on the homepage. Coordinates are used to jump straight
-// into a destination page without waiting on a geocoding round-trip.
+// Curated list shown on the homepage with verified real Wikimedia Commons photography.
+// Coordinates are used to jump straight into a destination page without waiting on a geocoding round-trip.
 const popularDestinations = [
   {
     id: 'paris-fr',
@@ -8,7 +8,7 @@ const popularDestinations = [
     lat: 48.8566,
     lon: 2.3522,
     tagline: 'The city of light, one café at a time',
-    image: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=80',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/1280px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg',
   },
   {
     id: 'dubai-ae',
@@ -17,7 +17,7 @@ const popularDestinations = [
     lat: 25.2048,
     lon: 55.2708,
     tagline: 'Desert dunes meet glass skylines',
-    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&q=80',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Dubai_Skylines_at_night_%28Pexels_3787839%29.jpg/1280px-Dubai_Skylines_at_night_%28Pexels_3787839%29.jpg',
   },
   {
     id: 'tokyo-jp',
@@ -26,7 +26,7 @@ const popularDestinations = [
     lat: 35.6762,
     lon: 139.6503,
     tagline: 'Neon streets and quiet shrines',
-    image: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1200&q=80',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/1280px-Skyscrapers_of_Shinjuku_2009_January.jpg',
   },
   {
     id: 'hunza-pk',
@@ -35,7 +35,7 @@ const popularDestinations = [
     lat: 36.3199,
     lon: 74.6544,
     tagline: 'Valleys carved between giant peaks',
-    image: 'https://images.unsplash.com/photo-1626621331169-5f34be280e85?w=1200&q=80',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Hunza_Valley_from_Eagle_Point.jpg/1280px-Hunza_Valley_from_Eagle_Point.jpg',
   },
   {
     id: 'skardu-pk',
@@ -43,8 +43,8 @@ const popularDestinations = [
     country: 'Pakistan',
     lat: 35.2971,
     lon: 75.6333,
-    tagline: 'Gateway to the world\u2019s highest mountains',
-    image: 'https://images.unsplash.com/photo-1602940659805-770d1b3b9911?w=1200&q=80',
+    tagline: 'Gateway to the world’s highest mountains',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Shangrila_resort_skardu.jpg/1280px-Shangrila_resort_skardu.jpg',
   },
   {
     id: 'london-gb',
@@ -53,7 +53,7 @@ const popularDestinations = [
     lat: 51.5072,
     lon: -0.1276,
     tagline: 'Centuries of history along the Thames',
-    image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1200&q=80',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/1280px-London_Skyline_%28125508655%29.jpeg',
   },
 ]
 

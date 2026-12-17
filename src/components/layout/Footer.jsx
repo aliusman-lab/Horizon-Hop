@@ -9,7 +9,7 @@ export default function Footer() {
             <span className="h-8 w-8 rounded-full bg-sunset-gradient flex items-center justify-center text-white">
               <FiCompass size={16} />
             </span>
-            VoyageAI
+            HorizonHop
           </div>
           <p className="text-sm text-midnight-900/60 dark:text-sand-100/60 max-w-xs">
             Every essential detail for your next trip — weather, maps, culture, and things to do — in one calm place.
@@ -28,7 +28,7 @@ export default function Footer() {
         <div>
           <h4 className="font-semibold mb-3 text-sm">Contact</h4>
           <ul className="space-y-2 text-sm text-midnight-900/60 dark:text-sand-100/60">
-            <li>hello@voyageai.app</li>
+            <li>hello@horizonhop.app</li>
             <li>Support center</li>
             <li>Partnerships</li>
           </ul>
@@ -52,7 +52,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-midnight-900/10 dark:border-white/10 py-5 text-center text-xs text-midnight-900/50 dark:text-sand-100/50">
-        © {new Date().getFullYear()} VoyageAI. Built for wandering minds.
+        © {new Date().getFullYear()} HorizonHop. Built for wandering minds.
       </div>
     </footer>
   )

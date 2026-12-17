@@ -12,8 +12,7 @@ export default function MapView({ name, country, lat, lon }) {
   return (
     <GlassCard delay={0.15} className="!p-3 sm:!p-4">
       <div className="px-3 pt-2 pb-3">
-        <p className="eyebrow">On the map</p>
-        <h3 className="font-semibold">{name}, {country}</h3>
+        <h3 className="font-semibold text-lg font-display">{name}, {country}</h3>
       </div>
       <div className="h-72 sm:h-96 rounded-2xl overflow-hidden">
         <Suspense fallback={<Skeleton className="h-full w-full !rounded-2xl" />}>

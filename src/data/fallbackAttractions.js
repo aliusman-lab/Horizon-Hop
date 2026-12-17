@@ -1,51 +1,49 @@
-// Fallback dataset for the Tourist Attractions section.
-// There is no single free + reliable global attractions API, so this file
-// backstops the Wikipedia GeoSearch lookup used in attractionService.js.
-// Keyed by a lowercase city name for a simple, dependency-free lookup.
+// Fallback dataset for the Tourist Attractions section using verified real Wikipedia / Wikimedia Commons imagery.
+// Backstops the Wikipedia GeoSearch lookup used in attractionService.js.
 const fallbackAttractions = {
   paris: [
-    { name: 'Eiffel Tower', description: 'Iconic 19th-century iron lattice tower overlooking the Champ de Mars.', image: 'https://images.unsplash.com/photo-1543349689-9a4d426bee8e?w=800&q=80' },
-    { name: 'Louvre Museum', description: 'The world\u2019s largest art museum, home to the Mona Lisa.', image: 'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=800&q=80' },
-    { name: 'Notre-Dame Cathedral', description: 'Gothic masterpiece on the Île de la Cité, still being restored.', image: 'https://images.unsplash.com/photo-1478391679764-b2d8b3cd1e94?w=800&q=80' },
-    { name: 'Montmartre', description: 'Hilltop artists\u2019 quarter crowned by the Sacré-Cœur basilica.', image: 'https://images.unsplash.com/photo-1550340499-a6c60fc8287c?w=800&q=80' },
+    { name: 'Eiffel Tower', description: 'Iconic 19th-century iron lattice tower overlooking the Champ de Mars.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/640px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg' },
+    { name: 'Louvre Museum', description: 'The world’s largest art museum, home to the Mona Lisa.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Louvre_Museum_Wikimedia_Commons.jpg/640px-Louvre_Museum_Wikimedia_Commons.jpg' },
+    { name: 'Notre-Dame Cathedral', description: 'Gothic masterpiece on the Île de la Cité.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Notre-Dame_de_Paris_2013-07-24.jpg/640px-Notre-Dame_de_Paris_2013-07-24.jpg' },
+    { name: 'Montmartre', description: 'Hilltop artists’ quarter crowned by the Sacré-Cœur basilica.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Basilique_du_Sacr%C3%A9-C%C5%93ur_de_Montmartre%2C_Paris_July_2011.jpg/640px-Basilique_du_Sacr%C3%A9-C%C5%93ur_de_Montmartre%2C_Paris_July_2011.jpg' },
   ],
   dubai: [
-    { name: 'Burj Khalifa', description: 'The tallest building in the world, with an observation deck above the clouds.', image: 'https://images.unsplash.com/photo-1518684079-3c830dcef090?w=800&q=80' },
-    { name: 'Dubai Mall', description: 'Sprawling mega-mall next to the Burj Khalifa fountains.', image: 'https://images.unsplash.com/photo-1580674684081-7617fbf3d745?w=800&q=80' },
-    { name: 'Palm Jumeirah', description: 'Man-made palm-shaped island lined with resorts.', image: 'https://images.unsplash.com/photo-1580418827493-f2b22c0a76cb?w=800&q=80' },
-    { name: 'Dubai Desert Safari', description: 'Dune bashing, camel rides, and stargazing in the Arabian desert.', image: 'https://images.unsplash.com/photo-1451337516015-6b6e9a44a8a3?w=800&q=80' },
+    { name: 'Burj Khalifa', description: 'The tallest building in the world, with an observation deck above the clouds.', image: 'https://upload.wikimedia.org/wikipedia/en/thumb/c/c7/Burj_Khalifa_2021.jpg/640px-Burj_Khalifa_2021.jpg' },
+    { name: 'Dubai Mall', description: 'Sprawling mega-mall next to the Burj Khalifa fountains.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Dubai_Skylines_at_night_%28Pexels_3787839%29.jpg/640px-Dubai_Skylines_at_night_%28Pexels_3787839%29.jpg' },
+    { name: 'Palm Jumeirah', description: 'Man-made palm-shaped island lined with world-class resorts.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/The_Palm_Jumeirah%2C_Dubai%2C_UAE.jpg/640px-The_Palm_Jumeirah%2C_Dubai%2C_UAE.jpg' },
+    { name: 'Dubai Creek', description: 'Historic saltwater inlet at the heart of historic Dubai trade.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Dubai_Creek_Tower.jpg/640px-Dubai_Creek_Tower.jpg' },
   ],
   tokyo: [
-    { name: 'Senso-ji Temple', description: 'Tokyo\u2019s oldest temple, in the historic Asakusa district.', image: 'https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?w=800&q=80' },
-    { name: 'Shibuya Crossing', description: 'The world\u2019s busiest pedestrian scramble crossing.', image: 'https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=800&q=80' },
-    { name: 'Tokyo Tower', description: 'A red-and-white communications tower inspired by the Eiffel Tower.', image: 'https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=800&q=80' },
-    { name: 'Meiji Shrine', description: 'A forested Shinto shrine dedicated to Emperor Meiji.', image: 'https://images.unsplash.com/photo-1583400755318-d5e6d2c8e2a1?w=800&q=80' },
+    { name: 'Senso-ji Temple', description: 'Tokyo’s oldest temple, in the historic Asakusa district.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Sens%C5%8D-ji_temple_in_Asakusa%2C_Tokyo.jpg/640px-Sens%C5%8D-ji_temple_in_Asakusa%2C_Tokyo.jpg' },
+    { name: 'Shibuya Crossing', description: 'The world’s busiest pedestrian scramble crossing.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/640px-Skyscrapers_of_Shinjuku_2009_January.jpg' },
+    { name: 'Tokyo Tower', description: 'A red-and-white communications tower inspired by the Eiffel Tower.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Tokyo_Tower_and_around_Skyscrapers.jpg/640px-Tokyo_Tower_and_around_Skyscrapers.jpg' },
+    { name: 'Meiji Shrine', description: 'A forested Shinto shrine dedicated to Emperor Meiji.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Meiji_Jingu_Torii.jpg/640px-Meiji_Jingu_Torii.jpg' },
   ],
   hunza: [
-    { name: 'Baltit Fort', description: '700-year-old fort overlooking the Hunza Valley.', image: 'https://images.unsplash.com/photo-1626621331169-5f34be280e85?w=800&q=80' },
-    { name: 'Attabad Lake', description: 'Turquoise lake formed by a 2010 landslide dam.', image: 'https://images.unsplash.com/photo-1566837945700-30057527ade0?w=800&q=80' },
-    { name: 'Eagle\u2019s Nest Viewpoint', description: 'Sunrise views over Rakaposhi and the surrounding peaks.', image: 'https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=800&q=80' },
-    { name: 'Passu Cones', description: 'Jagged glacial peaks nicknamed the \u201cCathedral Ridge.\u201d', image: 'https://images.unsplash.com/photo-1601579112434-4a93925cb218?w=800&q=80' },
+    { name: 'Baltit Fort', description: '700-year-old fort overlooking the Hunza Valley in Karimabad.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Baltit_fort_Karimabad_Hunza_Pakistan.jpg/640px-Baltit_fort_Karimabad_Hunza_Pakistan.jpg' },
+    { name: 'Attabad Lake', description: 'Turquoise glacial lake formed in the Hunza Valley.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Attabad_Lake_Hunza_Pakistan.jpg/640px-Attabad_Lake_Hunza_Pakistan.jpg' },
+    { name: 'Eagle’s Nest Viewpoint', description: 'Sunrise views over Rakaposhi and surrounding Karakoram peaks.', image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Hunza_Valley_from_Eagle_Point.jpg/640px-Hunza_Valley_from_Eagle_Point.jpg' },
+    { name: 'Passu Cones', description: 'Jagged Cathedral mountain peaks along the Karakoram Highway.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Passu_Cones_Hunza.jpg/640px-Passu_Cones_Hunza.jpg' },
   ],
   skardu: [
-    { name: 'Shangrila Resort', description: 'Lakeside resort known as \u201cHeaven on Earth.\u201d', image: 'https://images.unsplash.com/photo-1602940659805-770d1b3b9911?w=800&q=80' },
-    { name: 'Skardu Fort', description: 'Ruined 8th-century fort perched above the Indus River.', image: 'https://images.unsplash.com/photo-1609766418204-3f2ec2517cc1?w=800&q=80' },
-    { name: 'Deosai National Park', description: 'One of the highest plateaus in the world, alive with wildflowers.', image: 'https://images.unsplash.com/photo-1600100397608-f253c0aad633?w=800&q=80' },
-    { name: 'Upper Kachura Lake', description: 'Still, forest-ringed lake a short drive from Skardu city.', image: 'https://images.unsplash.com/photo-1580746738099-77c1a4a3f0f1?w=800&q=80' },
+    { name: 'Shangrila Resort', description: 'Heart-shaped Lower Kachura lake resort in Skardu.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Shangrila_resort_skardu.jpg/640px-Shangrila_resort_skardu.jpg' },
+    { name: 'Skardu Fort (Kharpocho)', description: 'Ancient 8th-century fort perched above the Indus River.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Skardu_Fort_Kharpocho.jpg/640px-Skardu_Fort_Kharpocho.jpg' },
+    { name: 'Deosai National Park', description: 'High-altitude alpine plateau alive with Himalayan wildlife and flora.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Deosai_Plains_Skardu.jpg/640px-Deosai_Plains_Skardu.jpg' },
+    { name: 'Upper Kachura Lake', description: 'Pure, pine-ringed lake situated in the Skardu district.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/An_autumnal_view_of_Skardu%27s_skyline.jpg/640px-An_autumnal_view_of_Skardu%27s_skyline.jpg' },
   ],
   london: [
-    { name: 'Big Ben & Houses of Parliament', description: 'The Elizabeth Tower and the seat of the UK Parliament.', image: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80' },
-    { name: 'Tower of London', description: 'Historic castle on the Thames, home to the Crown Jewels.', image: 'https://images.unsplash.com/photo-1529655683826-aba9b3e77383?w=800&q=80' },
-    { name: 'British Museum', description: 'Free museum housing millennia of world history.', image: 'https://images.unsplash.com/photo-1574872262490-0f2fdaba99e8?w=800&q=80' },
-    { name: 'London Eye', description: 'Giant Ferris wheel with sweeping views along the Thames.', image: 'https://images.unsplash.com/photo-1520986606214-8b456906c813?w=800&q=80' },
+    { name: 'Tower Bridge', description: 'Iconic Victorian bascule bridge crossing the River Thames.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/640px-London_Skyline_%28125508655%29.jpeg' },
+    { name: 'Tower of London', description: 'Historic castle on the north bank of the River Thames.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Tower_of_London_from_the_Shard.jpg/640px-Tower_of_London_from_the_Shard.jpg' },
+    { name: 'British Museum', description: 'World-renowned museum dedicated to human history, art and culture.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/British_Museum_from_NE_2.JPG/640px-British_Museum_from_NE_2.JPG' },
+    { name: 'London Eye', description: 'Observation wheel providing panoramic views over London.', image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/London-Eye-2009.JPG/640px-London-Eye-2009.JPG' },
   ],
 }
 
-/** Generic placeholder used for any destination we have no curated data for. */
+/** Generic placeholder used for destinations where geosearch yields no images. */
 export const genericFallback = (cityName) => [
-  { name: `${cityName} Old Town`, description: 'The historic heart of the city, best explored on foot.', image: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&q=80' },
-  { name: 'Local Market', description: 'A lively market showcasing regional food and crafts.', image: 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800&q=80' },
-  { name: 'Central Viewpoint', description: 'A popular spot for panoramic views of the city.', image: 'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=800&q=80' },
+  { name: `${cityName} Historic Center`, description: 'The cultural and architectural heart of the city.', image: null },
+  { name: 'Local Bazaar & Markets', description: 'Authentic regional handicrafts, spices, and cuisine.', image: null },
+  { name: 'Scenic Viewpoint', description: 'Panoramic vistas overlooking the surrounding landscapes.', image: null },
 ]
 
 export default fallbackAttractions

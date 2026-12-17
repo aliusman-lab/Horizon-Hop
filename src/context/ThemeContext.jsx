@@ -2,11 +2,12 @@ import { createContext, useContext, useEffect, useState } from 'react'
 
 const ThemeContext = createContext(null)
 
-const STORAGE_KEY = 'voyageai-theme'
+const STORAGE_KEY = 'horizonhop-theme'
+const LEGACY_STORAGE_KEY = 'voyageai-theme'
 
 function getInitialTheme() {
   if (typeof window === 'undefined') return 'light'
-  const stored = window.localStorage.getItem(STORAGE_KEY)
+  const stored = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem(LEGACY_STORAGE_KEY)
   if (stored === 'dark' || stored === 'light') return stored
   // Fall back to the user's OS preference the first time they visit
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'

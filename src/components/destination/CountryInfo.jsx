@@ -40,8 +40,7 @@ export default function CountryInfo({ country }) {
       <div className="flex items-center gap-3 mb-5">
         {info.flag && <img src={info.flag} alt={`Flag of ${info.commonName}`} className="h-9 w-14 object-cover rounded-md shadow-soft" />}
         <div>
-          <p className="eyebrow">Country</p>
-          <h3 className="font-semibold">{info.officialName}</h3>
+          <h3 className="text-lg font-semibold font-display">{info.officialName}</h3>
         </div>
       </div>
 

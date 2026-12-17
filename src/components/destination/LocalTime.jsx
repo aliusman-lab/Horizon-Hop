@@ -40,7 +40,7 @@ export default function LocalTime({ timezone }) {
         <FiClock size={20} />
       </div>
       <div>
-        <p className="eyebrow mb-0.5">Local time</p>
+        <h3 className="text-sm font-semibold font-display mb-0.5 text-midnight-900/80 dark:text-sand-100/80">Local Time</h3>
         <p className="text-2xl font-display font-semibold leading-tight">
           {time.datetime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
         </p>

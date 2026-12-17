@@ -30,7 +30,7 @@ export default function CurrentWeather({ lat, lon }) {
 
   return (
     <GlassCard>
-      <p className="eyebrow mb-1">Current weather</p>
+      <h3 className="text-lg font-semibold font-display mb-3">Current Weather</h3>
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="text-5xl font-display font-semibold leading-none">{weather.temp}°C</p>

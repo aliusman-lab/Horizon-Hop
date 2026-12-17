@@ -23,7 +23,7 @@ export default function Attractions({ name, lat, lon }) {
 
   return (
     <GlassCard delay={0.25}>
-      <p className="eyebrow mb-4">Tourist attractions</p>
+      <h3 className="text-lg font-semibold font-display mb-4">Tourist Attractions</h3>
 
       {status === 'loading' && (
         <div className="grid sm:grid-cols-2 gap-4">

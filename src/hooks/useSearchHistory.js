@@ -1,7 +1,7 @@
 import { useCallback } from 'react'
 import { useLocalStorage } from './useLocalStorage'
 
-const STORAGE_KEY = 'voyageai-search-history'
+const STORAGE_KEY = 'horizonhop-search-history'
 const MAX_ITEMS = 8
 
 /** Tracks the last few destinations someone searched for, most recent first. */

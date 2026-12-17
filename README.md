@@ -1,4 +1,4 @@
-# VoyageAI — Smart Travel Planner
+# HorizonHop — Smart Travel Planner
 
 A premium, production-quality travel planning web app. Search any city or
 country and see current weather, a 5-day forecast, country facts, an

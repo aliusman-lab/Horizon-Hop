@@ -5,9 +5,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
   body {
     @apply font-body bg-sand-50 text-midnight-900 dark:bg-midnight-950 dark:text-sand-100 transition-colors duration-300;
+    overflow-x: hidden;
   }
   h1, h2, h3, h4 {
     @apply font-display;
@@ -38,9 +40,6 @@
     @apply inline-flex items-center justify-center gap-2 rounded-full border border-midnight-900/15 dark:border-white/20 px-5 py-2.5 font-medium text-midnight-900 dark:text-sand-100 transition-all duration-300 hover:bg-midnight-900/5 dark:hover:bg-white/10;
   }
 
-  .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.2em] text-coral-500;
-  }
 
   .skeleton {
     @apply relative overflow-hidden bg-midnight-900/5 dark:bg-white/5 rounded-xl;
@@ -60,15 +59,4 @@
   z-index: 0;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 107, 74, 0.35);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+

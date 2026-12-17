@@ -30,7 +30,6 @@ export default function WhyChooseUs() {
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
       <SectionTitle
         align="center"
-        eyebrow="Why VoyageAI"
         title="Everything you'd open ten tabs for, in one place"
         subtitle="We combine weather, geography, culture, and imagery into a single, calm view."
       />

@@ -30,7 +30,7 @@ export default function Forecast({ lat, lon }) {
 
   return (
     <GlassCard delay={0.05}>
-      <p className="eyebrow mb-4">5-day forecast</p>
+      <h3 className="text-lg font-semibold font-display mb-4">5-Day Forecast</h3>
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         {days.map((d, i) => (
           <motion.div

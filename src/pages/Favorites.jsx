@@ -13,9 +13,9 @@ export default function Favorites() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
-      className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 min-h-[70vh]"
+      className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-28 sm:pb-20 min-h-[75vh]"
     >
-      <SectionTitle eyebrow="Your shortlist" title="Saved destinations" subtitle="Everything you've saved lives here, on this device." />
+      <SectionTitle title="Saved destinations" subtitle="Everything you've saved lives here, on this device." />
 
       {favorites.length === 0 ? (
         <div className="card p-12 flex flex-col items-center text-center gap-4">

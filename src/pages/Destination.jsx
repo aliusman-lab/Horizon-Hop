@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { useParams, useLocation, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { FiWifiOff, FiSearch } from 'react-icons/fi'
 import DestinationHeader from '../components/destination/DestinationHeader'
+import CityInsights from '../components/destination/CityInsights'
 import CurrentWeather from '../components/destination/CurrentWeather'
 import Forecast from '../components/destination/Forecast'
 import CountryInfo from '../components/destination/CountryInfo'
@@ -12,6 +13,7 @@ import Attractions from '../components/destination/Attractions'
 import LocalTime from '../components/destination/LocalTime'
 import { resolveDestination } from '../services/geoService'
 import { getDestinationImages } from '../services/imageService'
+import { getUnifiedCityData } from '../services/cityDataService'
 import { useOnlineStatus } from '../hooks/useOnlineStatus'
 
 export default function Destination() {
@@ -21,11 +23,11 @@ export default function Destination() {
 
   const [destination, setDestination] = useState(location.state || null)
   const [heroImage, setHeroImage] = useState(location.state?.image || null)
+  const [cityData, setCityData] = useState(null)
   const [status, setStatus] = useState(location.state ? 'ready' : 'loading') // loading | ready | notfound | error
 
+  // Geocoding resolve if arrived directly via URL
   useEffect(() => {
-    // If we already got full coordinates via navigation state (e.g. from the
-    // Popular Destinations grid), skip the geocoding round-trip entirely.
     if (location.state?.lat != null) return
 
     let cancelled = false
@@ -34,7 +36,14 @@ export default function Destination() {
       .then((result) => {
         if (cancelled) return
         if (!result) return setStatus('notfound')
-        setDestination({ id: `${result.id}`, name: result.name, country: result.country, lat: result.lat, lon: result.lon, timezone: result.timezone })
+        setDestination({
+          id: `${result.id}`,
+          name: result.name,
+          country: result.country,
+          lat: result.lat,
+          lon: result.lon,
+          timezone: result.timezone,
+        })
         setStatus('ready')
       })
       .catch(() => !cancelled && setStatus('error'))
@@ -44,12 +53,48 @@ export default function Destination() {
     }
   }, [query])
 
+  // Fetch unified city data (API Ninjas, Wikidata, Wikipedia)
+  const loadCityIntelligence = useCallback(async (cityName, countryName) => {
+    if (!cityName) return
+    try {
+      const data = await getUnifiedCityData(cityName, countryName)
+      if (data) {
+        setCityData(data)
+        // Prioritize exact verified real lead photography from Wikipedia/Wikidata
+        if (data.heroImage) {
+          setHeroImage(data.heroImage)
+          return
+        }
+      }
+
+      // If no lead image yet or current image is a placeholder, fetch verified real photo
+      const realImgs = await getDestinationImages(cityName, 1)
+      if (realImgs?.[0]?.regular) {
+        setHeroImage(realImgs[0].regular)
+      }
+    } catch (err) {
+      console.warn('Could not load unified city intelligence:', err)
+    }
+  }, [])
+
   useEffect(() => {
-    if (!destination?.name || heroImage) return
-    getDestinationImages(destination.name, 1)
-      .then((imgs) => setHeroImage(imgs[0]?.regular))
-      .catch(() => setHeroImage(null))
-  }, [destination?.name])
+    if (!destination?.name) return
+    loadCityIntelligence(destination.name, destination.country)
+  }, [destination?.name, destination?.country, loadCityIntelligence])
+
+  // Fallback check: if heroImage is missing or is from an external placeholder, resolve a real image
+  useEffect(() => {
+    if (!destination?.name) return
+    if (!heroImage || heroImage.includes('unsplash.com')) {
+      getDestinationImages(destination.name, 1)
+        .then((imgs) => {
+          if (imgs?.[0]?.regular) {
+            setHeroImage(imgs[0].regular)
+          }
+        })
+        .catch(() => {})
+    }
+  }, [destination?.name, heroImage])
 
   if (status === 'loading') {
     return (
@@ -86,13 +131,26 @@ export default function Destination() {
         </div>
       )}
 
-      <DestinationHeader destination={destination} heroImage={heroImage || 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1600&q=80'} />
+      <DestinationHeader
+        destination={destination}
+        heroImage={heroImage || 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Moraine_Lake_17092005.jpg/1920px-Moraine_Lake_17092005.jpg'}
+        cityData={cityData}
+      />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 grid gap-6 lg:grid-cols-2">
+        {/* Verified City Intelligence spanning full width for immediate impact */}
+        <div className="lg:col-span-2">
+          <CityInsights
+            cityData={cityData}
+            onRefresh={() => loadCityIntelligence(destination.name, destination.country)}
+          />
+        </div>
+
         <CurrentWeather lat={destination.lat} lon={destination.lon} />
         <LocalTime timezone={destination.timezone} />
         <Forecast lat={destination.lat} lon={destination.lon} />
         <CountryInfo country={destination.country} />
+
         <div className="lg:col-span-2">
           <MapView name={destination.name} country={destination.country} lat={destination.lat} lon={destination.lon} />
         </div>

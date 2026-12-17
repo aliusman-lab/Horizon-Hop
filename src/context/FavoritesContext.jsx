@@ -2,12 +2,13 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 
 const FavoritesContext = createContext(null)
-const STORAGE_KEY = 'voyageai-favorites'
+const STORAGE_KEY = 'horizonhop-favorites'
+const LEGACY_STORAGE_KEY = 'voyageai-favorites'
 
 export function FavoritesProvider({ children }) {
   const [favorites, setFavorites] = useState(() => {
     try {
-      const stored = window.localStorage.getItem(STORAGE_KEY)
+      const stored = window.localStorage.getItem(STORAGE_KEY) || window.localStorage.getItem(LEGACY_STORAGE_KEY)
       return stored ? JSON.parse(stored) : []
     } catch {
       return []

@@ -9,7 +9,6 @@ export default function PopularDestinations() {
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28">
       <SectionTitle
-        eyebrow="Trending now"
         title="Popular destinations"
         subtitle="Jump straight into a full travel snapshot for these favorites."
       />

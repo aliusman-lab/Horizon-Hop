@@ -63,6 +63,20 @@ export default function SearchBar({ large = false }) {
     }
   }
 
+  const handleDropdownWheel = (e) => {
+    // Isolate dropdown scroll so scrolling the results never scrolls the background page
+    const el = e.currentTarget
+    const { scrollTop, scrollHeight, clientHeight } = el
+    const delta = e.deltaY
+    const isAtTop = scrollTop <= 0 && delta < 0
+    const isAtBottom = Math.ceil(scrollTop + clientHeight) >= scrollHeight && delta > 0
+
+    if (isAtTop || isAtBottom) {
+      e.preventDefault()
+    }
+    e.stopPropagation()
+  }
+
   return (
     <div ref={boxRef} className="relative w-full max-w-xl mx-auto">
       <form
@@ -94,7 +108,7 @@ export default function SearchBar({ large = false }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="absolute left-0 right-0 mt-3 card p-3 z-10"
+            className="absolute left-0 right-0 mt-3 card p-3 z-50 overscroll-contain shadow-soft-lg"
           >
             <div className="flex items-center justify-between px-1 pb-2">
               <span className="text-xs font-medium text-midnight-900/50 dark:text-sand-100/50 flex items-center gap-1.5">
@@ -121,13 +135,15 @@ export default function SearchBar({ large = false }) {
           </motion.div>
         )}
 
-        {open && (query.trim().length > 0) && (
+        {open && query.trim().length > 0 && (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="absolute left-0 right-0 mt-3 card p-2 max-h-80 overflow-y-auto z-10"
+            onWheel={handleDropdownWheel}
+            onTouchMove={(e) => e.stopPropagation()}
+            className="absolute left-0 right-0 mt-3 card p-2 max-h-80 overflow-y-auto overscroll-contain z-50 shadow-soft-lg bg-sand-50/95 dark:bg-midnight-900/95 backdrop-blur-xl border border-white/20 dark:border-white/10"
           >
             {error && <p className="p-3 text-sm text-coral-600">{error}</p>}
             {!error && !loading && results.length === 0 && (
@@ -137,11 +153,11 @@ export default function SearchBar({ large = false }) {
               <button
                 key={r.id}
                 onClick={() => goToDestination(r)}
-                className="w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-coral-500/10 transition-colors"
+                className="w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-coral-500/10 transition-colors cursor-pointer"
               >
                 <FiMapPin className="text-coral-500 shrink-0" size={16} />
                 <span className="text-sm">
-                  <span className="font-medium">{r.name}</span>
+                  <span className="font-medium text-midnight-900 dark:text-sand-100">{r.name}</span>
                   {r.admin1 && <span className="text-midnight-900/50 dark:text-sand-100/50">, {r.admin1}</span>}
                   <span className="text-midnight-900/50 dark:text-sand-100/50"> · {r.country}</span>
                 </span>
